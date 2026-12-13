@@ -1,10 +1,17 @@
 import { useEffect, useState } from 'react';
 import { api } from './api/client';
+import { ARCHITECTURE } from './content/architecture.js';
+import FlowDiagram from './ui/FlowDiagram.jsx';
+import SequenceDiagram from './ui/SequenceDiagram.jsx';
+import { useActiveSection, useInView, useScrollProgress } from './ui/hooks.js';
 import './styles/portfolio.css';
+import './styles/diagrams.css';
+import './styles/polish.css';
 
 const NAV_ITEMS = [
   { id: 'experience', label: 'Experience' },
   { id: 'projects', label: 'Projects' },
+  { id: 'architecture', label: 'System Design' },
   { id: 'research', label: 'Research' },
   { id: 'skills', label: 'Skills' },
   { id: 'contact', label: 'Contact' },
@@ -38,10 +45,16 @@ function usePortfolio() {
   return state;
 }
 
+function ScrollProgress() {
+  const progress = useScrollProgress();
+  return <div className="scroll-progress" aria-hidden="true" style={{ transform: `scaleX(${progress})` }} />;
+}
+
 function Section({ id, title, children }) {
+  const [ref, inView] = useInView();
   return (
-    <section id={id} className="section" aria-labelledby={`${id}-title`}>
-      <div className="container">
+    <section id={id} className={`section reveal${inView ? ' is-visible' : ''}`} aria-labelledby={`${id}-title`}>
+      <div className="container" ref={ref}>
         <h2 id={`${id}-title`} className="section-title">
           {title}
         </h2>
@@ -51,9 +64,11 @@ function Section({ id, title, children }) {
   );
 }
 
-function Header({ name, links, theme, onToggleTheme }) {
+function Header({ name, theme, onToggleTheme }) {
+  const active = useActiveSection(NAV_ITEMS.map((item) => item.id));
   return (
     <header className="site-header">
+      <ScrollProgress />
       <div className="container header-inner">
         <a href="#top" className="wordmark" aria-label={`${name}, home`}>
           {name}
@@ -62,7 +77,9 @@ function Header({ name, links, theme, onToggleTheme }) {
           <ul className="nav-list">
             {NAV_ITEMS.map((item) => (
               <li key={item.id}>
-                <a href={`#${item.id}`}>{item.label}</a>
+                <a href={`#${item.id}`} aria-current={active === item.id ? 'location' : undefined}>
+                  {item.label}
+                </a>
               </li>
             ))}
           </ul>
@@ -96,6 +113,9 @@ function Hero({ identity, contact, links }) {
         <div className="hero-actions">
           <a className="button primary" href="#projects">
             View projects
+          </a>
+          <a className="button" href="#architecture">
+            System design
           </a>
           <a className="button" href={`mailto:${contact.email}`}>
             Email me
@@ -167,9 +187,12 @@ function Experience({ items }) {
 
 function ProjectCard({ project }) {
   return (
-    <article className="card">
+    <article className={`card${project.featured ? ' card-featured' : ''}`}>
       <header>
-        <p className="eyebrow">{project.name}</p>
+        <p className="eyebrow">
+          {project.name}
+          {project.featured ? <span className="badge">Featured</span> : null}
+        </p>
         <h3>{project.headline}</h3>
         <p className="tagline">{project.tagline}</p>
       </header>
@@ -215,6 +238,105 @@ function Projects({ items }) {
         </div>
       </Section>
     </>
+  );
+}
+
+function Architecture() {
+  const [projectIndex, setProjectIndex] = useState(0);
+  const [sequenceIndex, setSequenceIndex] = useState(0);
+  const system = ARCHITECTURE[projectIndex];
+  const sequence = system.sequences[sequenceIndex];
+
+  return (
+    <Section id="architecture" title="System Design">
+      <p className="section-lead">
+        Architecture and sequence diagrams, drawn from each repository's own design docs.
+      </p>
+      <div className="tab-row" role="group" aria-label="Project">
+        {ARCHITECTURE.map((item, i) => (
+          <button
+            key={item.project}
+            type="button"
+            className="tab"
+            aria-pressed={i === projectIndex}
+            onClick={() => {
+              setProjectIndex(i);
+              setSequenceIndex(0);
+            }}
+          >
+            {item.project}
+          </button>
+        ))}
+      </div>
+
+      <article className="diagram-card">
+        <header className="diagram-head">
+          <h3>Architecture</h3>
+          <p className="meta">{system.summary}</p>
+        </header>
+        <div className="diagram-scroll">
+          <FlowDiagram flow={system.flow} label={`${system.project} architecture diagram`} />
+        </div>
+      </article>
+
+      <article className="diagram-card">
+        <header className="diagram-head">
+          <h3>Sequence</h3>
+          <div className="tab-row" role="group" aria-label="Sequence">
+            {system.sequences.map((item, i) => (
+              <button
+                key={item.title}
+                type="button"
+                className="tab"
+                aria-pressed={i === sequenceIndex}
+                onClick={() => setSequenceIndex(i)}
+              >
+                {item.title}
+              </button>
+            ))}
+          </div>
+        </header>
+        <div className="diagram-scroll">
+          <SequenceDiagram
+            participants={sequence.participants}
+            messages={sequence.messages}
+            label={`${system.project}: ${sequence.title} sequence diagram`}
+          />
+        </div>
+        <p className="meta diagram-caption">{sequence.note}</p>
+      </article>
+
+      <p className="meta">
+        Sources:{' '}
+        {system.sources.map((source, i) => (
+          <span key={source.url}>
+            {i > 0 ? ', ' : ''}
+            <a href={source.url} target="_blank" rel="noreferrer">
+              {source.label}
+            </a>
+          </span>
+        ))}
+        . Diagrams are simplified from the docs. {system.caveat}
+      </p>
+    </Section>
+  );
+}
+
+function CopyEmail({ email }) {
+  const [copied, setCopied] = useState(false);
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(email);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      setCopied(false);
+    }
+  };
+  return (
+    <button type="button" className="button" onClick={copy}>
+      {copied ? 'Copied' : 'Copy email'}
+    </button>
   );
 }
 
@@ -303,6 +425,7 @@ function Contact({ contact, links }) {
         <a className="button primary" href={`mailto:${contact.email}`}>
           {contact.email}
         </a>
+        <CopyEmail email={contact.email} />
         {links.map((link) => (
           <a key={link.label} className="button" href={link.url} target="_blank" rel="noreferrer">
             {link.label}
@@ -331,8 +454,10 @@ export default function Portfolio() {
 
   if (status === 'loading') {
     return (
-      <div className="state" role="status">
-        Loading portfolio…
+      <div className="skeleton" role="status" aria-label="Loading portfolio">
+        <span />
+        <span />
+        <span />
       </div>
     );
   }
@@ -363,6 +488,7 @@ export default function Portfolio() {
         <Metrics metrics={metrics} />
         <Experience items={experience} />
         <Projects items={projects} />
+        <Architecture />
         <Research items={research} />
         <Skills categories={skills} />
         <Education education={education} certifications={certifications} />

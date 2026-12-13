@@ -1,0 +1,164 @@
+/* Architecture and sequence diagrams */
+:root {
+  --diagram-broker: #e0a84f;
+}
+
+:root[data-theme="light"] {
+  --diagram-broker: #9a6200;
+}
+
+.section-lead {
+  max-width: 680px;
+  color: var(--muted);
+  margin-bottom: 24px;
+}
+
+.tab-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tab {
+  font: inherit;
+  font-size: 0.9rem;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.tab:hover {
+  color: var(--text);
+  border-color: var(--accent);
+}
+
+.tab[aria-pressed="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-contrast);
+}
+
+.diagram-card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 24px;
+  padding: 24px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.diagram-head {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.diagram-head h3 {
+  font-size: 1.05rem;
+}
+
+.diagram-scroll {
+  overflow-x: auto;
+}
+
+.diagram-svg {
+  display: block;
+  width: 100%;
+  min-width: 640px;
+  height: auto;
+}
+
+.diagram-caption {
+  font-size: 0.9rem;
+}
+
+/* Flow nodes */
+.node rect {
+  fill: var(--surface-2);
+  stroke: var(--border);
+  stroke-width: 1.5;
+}
+
+.node-client rect {
+  stroke: var(--muted);
+}
+
+.node-service rect {
+  stroke: var(--accent);
+}
+
+.node-store rect {
+  stroke: var(--result);
+}
+
+.node-broker rect {
+  stroke: var(--diagram-broker);
+}
+
+.node-external rect {
+  stroke: var(--muted);
+  stroke-dasharray: 5 4;
+}
+
+.node-label {
+  fill: var(--text);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.node-sub {
+  fill: var(--muted);
+  font-size: 11.5px;
+}
+
+.edge-line {
+  stroke: var(--muted);
+  stroke-width: 1.5;
+}
+
+.arrow-head {
+  fill: var(--muted);
+}
+
+.edge-label {
+  fill: var(--text);
+  font-size: 12px;
+  paint-order: stroke;
+  stroke: var(--surface);
+  stroke-width: 5px;
+  stroke-linejoin: round;
+}
+
+/* Sequence diagrams */
+.lifeline {
+  stroke: var(--border);
+  stroke-dasharray: 4 4;
+}
+
+.participant {
+  fill: var(--surface-2);
+  stroke: var(--accent);
+  stroke-width: 1.5;
+}
+
+.participant-label {
+  fill: var(--text);
+  font-size: 13px;
+  font-weight: 600;
+  text-anchor: middle;
+}
+
+.msg-line {
+  stroke: var(--text);
+  stroke-width: 1.5;
+}
+
+.msg-line.reply {
+  stroke: var(--muted);
+  stroke-dasharray: 5 4;
+}
