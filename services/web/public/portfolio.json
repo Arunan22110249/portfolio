@@ -66,9 +66,11 @@
   ],
   "projects": [
     {
+      "featured": true,
       "name": "OrderFlow",
+      "headline": "A commerce platform that stays correct under distributed failure",
       "tagline": "Event-driven distributed commerce platform",
-      "description": "Order processing that stays correct under concurrency, retries and partial failures.",
+      "description": "Order, inventory, payment and notification services coordinate over Kafka, so partial failures do not cause duplicate actions or lost state.",
       "highlights": [
         "Seven domains (catalog, inventory, orders, payment, notification, audit, analytics) communicating over Kafka.",
         "Transactional Outbox, idempotent APIs, optimistic inventory locking, saga-style compensation, circuit breakers and DLQ replay.",
@@ -78,21 +80,25 @@
       "github": "https://github.com/Arunan22110249/OrderFlow"
     },
     {
+      "featured": true,
       "name": "AgentOS",
+      "headline": "An execution platform that resumes multi-step AI workflows after failure",
       "tagline": "Distributed agent execution platform",
-      "description": "Multi-tenant platform for asynchronous, DAG-based agent workflows with durable execution.",
+      "description": "Built a multi-tenant platform that orchestrates asynchronous AI workflows while preserving execution state across failures.",
       "highlights": [
-        "DAG cycle detection and topological execution across 7 API modules, 14 database models and 3 Kafka topics plus a DLQ.",
-        "Durable workflow engine with checkpoint recovery, worker leases, Kafka offset management, idempotent tasks and exponential-backoff retries.",
-        "23 API routes secured with JWT, Argon2 hashing, role-based authorization and strict tenant isolation; 27 automated tests with CI/CD."
+        "DAG validation with cycle detection and topological execution of workflow steps.",
+        "Checkpoint recovery, worker leases, idempotent task execution and Kafka-based task delivery with a dead-letter queue.",
+        "JWT authentication, role-based authorization and strict tenant isolation; 23 API routes across 7 modules, 14 data models, 27 automated tests with CI/CD."
       ],
       "stack": ["Python", "FastAPI", "Kafka", "PostgreSQL", "Redis", "React", "Kubernetes", "Terraform"],
       "github": "https://github.com/Arunan22110249/AgentOS"
     },
     {
+      "featured": true,
       "name": "ATLAS",
+      "headline": "Tenant-isolated retrieval over enterprise documents",
       "tagline": "Multi-tenant enterprise RAG platform",
-      "description": "Document ingestion and retrieval service with tenant-isolated data access.",
+      "description": "Ingests documents asynchronously and answers queries with hybrid retrieval, so results combine exact keyword matches and semantic matches.",
       "highlights": [
         "Asynchronous Kafka-based ingestion across 7 document formats, with document versioning and authentication.",
         "Hybrid dense + BM25 retrieval fused with Reciprocal Rank Fusion, reranking and Redis semantic caching.",
@@ -102,7 +108,9 @@
       "github": "https://github.com/Arunan22110249/ATLAS"
     },
     {
+      "featured": false,
       "name": "ADCEA",
+      "headline": "Automated data cleaning and baseline model training",
       "tagline": "Data cleaning and AutoML web application",
       "description": "Upload a CSV, profile and clean it, engineer features, and train a baseline model asynchronously.",
       "highlights": [
@@ -116,34 +124,46 @@
   ],
   "research": [
     {
+      "status": "Preprint",
       "title": "Tight Sample Complexity for Low-Rank Adaptation: Matching Bounds and Rank Selection",
       "id": "2607.27680",
       "url": "https://arxiv.org/abs/2607.27680",
-      "summary": "Proves matching O(rd/n) upper and Omega(rd/n) minimax lower bounds for LoRA fine-tuning, and a rank-selection dichotomy for constrained versus nuclear-norm-then-truncate estimators.",
-      "result": "Predictions verified on DistilBERT and RoBERTa (SST-2, MRPC)"
+      "plainSummary": "Gives tight mathematical limits on how much training data LoRA fine-tuning needs, and a principled way to choose its rank.",
+      "keywords": ["LoRA", "Sample complexity", "Rank selection"],
+      "result": "Matching upper and lower bounds: O(rd/n) and Omega(rd/n)",
+      "evaluation": "Predictions checked on DistilBERT and RoBERTa (SST-2, MRPC)"
     },
     {
+      "status": "Preprint",
       "title": "Detecting Neural Network Failures through Spectral Analysis of Internal Activations",
       "id": "2607.20590",
       "url": "https://arxiv.org/abs/2607.20590",
-      "summary": "Introduces Self-Detecting Neural Networks (SDNN), which monitor spectral drift across layers using STFT and wavelet features with a lightweight detector.",
-      "result": "79.0 ± 25.3% AUROC on CIFAR-10, versus 50.5% (MaxSoftmax) and 52.9% (Energy Score)"
+      "plainSummary": "Flags likely-unreliable predictions by tracking how the frequency patterns of a network's internal activations shift, rather than relying only on its confidence score.",
+      "keywords": ["STFT", "Wavelets", "OOD / failure detection"],
+      "result": "79.0 ± 25.3% AUROC on CIFAR-10",
+      "evaluation": "Compared with MaxSoftmax (50.5%) and Energy Score (52.9%) baselines",
+      "note": "The ± value is the spread across runs. Check the paper for the number of runs and configurations before treating the mean as stable."
     },
     {
+      "status": "Preprint",
       "title": "Phase Transition Frequency as a Training Time Predictor of Test Accuracy in ResNets",
       "id": "2609.05194",
       "url": "https://arxiv.org/abs/2609.05194",
-      "summary": "Studies class-separability transitions during ResNet training across 75 experiments, four benchmarks and three architectures.",
-      "result": "r = -0.84 on CIFAR-10 and r = -0.87 on CIFAR-100"
+      "plainSummary": "Shows that the timing of a class-separation transition during ResNet training predicts the model's final test accuracy.",
+      "keywords": ["ResNet", "CIFAR-10", "CIFAR-100", "Training dynamics"],
+      "result": "r = -0.84 on CIFAR-10 and r = -0.87 on CIFAR-100",
+      "evaluation": "Correlation across 75 experiments, four benchmarks and three architectures"
     }
   ],
   "skills": {
-    "Languages": ["Java", "Python", "SQL", "TypeScript", "JavaScript", "C", "Bash"],
-    "Backend & Systems": ["Spring Boot", "FastAPI", "Flask", "Django", "REST API design", "Microservices", "Event-driven architecture", "JWT auth", "Async programming"],
-    "Data & Messaging": ["Kafka", "PostgreSQL", "Redis", "Qdrant", "SQLAlchemy", "PySpark", "Data pipelines"],
-    "Cloud & DevOps": ["AWS (Bedrock, SageMaker, S3)", "Docker", "Kubernetes", "Terraform", "GitHub Actions", "Linux", "Prometheus", "Grafana", "OpenTelemetry", "Jaeger"],
-    "AI / ML": ["PyTorch", "Hugging Face Transformers", "LoRA / SFT", "RAG", "scikit-learn", "MLflow"],
-    "Core CS": ["Data structures & algorithms", "System design", "Operating systems", "DBMS", "Computer networks", "OOP"]
+    "Programming": ["Java", "Python", "SQL", "TypeScript", "JavaScript", "C", "Bash"],
+    "Backend": ["Spring Boot", "FastAPI", "Flask", "Django", "REST APIs", "Microservices", "JWT auth", "Async programming"],
+    "Distributed Systems": ["Kafka", "Redis", "PostgreSQL", "Event-driven architecture", "Idempotency", "Sagas"],
+    "Cloud & Infrastructure": ["AWS (Bedrock, SageMaker, S3)", "Docker", "Kubernetes", "Terraform", "GitHub Actions CI/CD", "Linux"],
+    "AI Engineering": ["PyTorch", "Hugging Face Transformers", "LoRA / SFT", "RAG", "Model serving", "scikit-learn", "MLflow"],
+    "Observability": ["Prometheus", "Grafana", "OpenTelemetry", "Jaeger"],
+    "Core CS": ["DSA", "Operating systems", "DBMS", "Computer networks", "OOP", "System design"],
+    "Other tools": ["Qdrant", "SQLAlchemy", "PySpark", "Pandas", "NumPy", "Maven", "JUnit", "Jenkins", "Git"]
   },
   "education": {
     "institution": "Shiv Nadar University, Chennai",

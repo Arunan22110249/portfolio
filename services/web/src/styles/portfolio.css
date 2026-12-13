@@ -452,6 +452,21 @@ ol {
   text-align: center;
 }
 
+.detail-label {
+  margin-top: 4px;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+}
+
+.note {
+  font-size: 0.85rem;
+  color: var(--muted);
+  border-left: 2px solid var(--border);
+  padding-left: 10px;
+}
+
 /* Responsive */
 @media (max-width: 720px) {
   .container {

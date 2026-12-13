@@ -165,36 +165,56 @@ function Experience({ items }) {
   );
 }
 
-function Projects({ items }) {
+function ProjectCard({ project }) {
   return (
-    <Section id="projects" title="Projects">
-      <div className="card-grid">
-        {items.map((project) => (
-          <article key={project.name} className="card">
-            <header>
-              <h3>{project.name}</h3>
-              <p className="tagline">{project.tagline}</p>
-            </header>
-            <p>{project.description}</p>
-            <ul className="bullets">
-              {project.highlights.map((highlight) => (
-                <li key={highlight}>{highlight}</li>
-              ))}
-            </ul>
-            <ul className="chips" aria-label="Tech stack">
-              {project.stack.map((tech) => (
-                <li key={tech} className="chip">
-                  {tech}
-                </li>
-              ))}
-            </ul>
-            <a className="card-link" href={project.github} target="_blank" rel="noreferrer">
-              View on GitHub
-            </a>
-          </article>
+    <article className="card">
+      <header>
+        <p className="eyebrow">{project.name}</p>
+        <h3>{project.headline}</h3>
+        <p className="tagline">{project.tagline}</p>
+      </header>
+      <p>{project.description}</p>
+      <h4 className="detail-label">Technical details</h4>
+      <ul className="bullets">
+        {project.highlights.map((highlight) => (
+          <li key={highlight}>{highlight}</li>
         ))}
-      </div>
-    </Section>
+      </ul>
+      <ul className="chips" aria-label="Tech stack">
+        {project.stack.map((tech) => (
+          <li key={tech} className="chip">
+            {tech}
+          </li>
+        ))}
+      </ul>
+      <a className="card-link" href={project.github} target="_blank" rel="noreferrer">
+        View on GitHub
+      </a>
+    </article>
+  );
+}
+
+function Projects({ items }) {
+  const featured = items.filter((project) => project.featured);
+  const additional = items.filter((project) => !project.featured);
+
+  return (
+    <>
+      <Section id="projects" title="Featured Projects">
+        <div className="card-grid">
+          {featured.map((project) => (
+            <ProjectCard key={project.name} project={project} />
+          ))}
+        </div>
+      </Section>
+      <Section id="additional" title="Additional Projects">
+        <div className="card-grid">
+          {additional.map((project) => (
+            <ProjectCard key={project.name} project={project} />
+          ))}
+        </div>
+      </Section>
+    </>
   );
 }
 
@@ -204,14 +224,22 @@ function Research({ items }) {
       <div className="card-grid">
         {items.map((paper) => (
           <article key={paper.id} className="card">
-            <p className="meta">arXiv:{paper.id}</p>
-            <h3>
-              <a href={paper.url} target="_blank" rel="noreferrer">
-                {paper.title}
-              </a>
-            </h3>
-            <p>{paper.summary}</p>
+            <p className="eyebrow">Research · {paper.status}</p>
+            <h3>{paper.title}</h3>
+            <p>{paper.plainSummary}</p>
+            <ul className="chips" aria-label="Topics">
+              {paper.keywords.map((keyword) => (
+                <li key={keyword} className="chip">
+                  {keyword}
+                </li>
+              ))}
+            </ul>
             <p className="result">{paper.result}</p>
+            <p className="meta">{paper.evaluation}</p>
+            {paper.note ? <p className="note">{paper.note}</p> : null}
+            <a className="card-link" href={paper.url} target="_blank" rel="noreferrer">
+              Read paper on arXiv ({paper.id})
+            </a>
           </article>
         ))}
       </div>
